@@ -1,0 +1,58 @@
+services:
+  app:
+    build: .
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - ./:/app
+    command: ["bash","-lc","echo 'Available commands: preprocess | baseline | transformer | eval | predict'"]
+
+  preprocess:
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - ./:/app
+    command: ["bash","-lc","python src/preprocess.py --input data/processed --output data/processed_clean"]
+
+  baseline:
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - ./:/app
+    command: ["bash","-lc","python src/train_baseline.py"]
+
+  transformer:
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - ./:/app
+    command: ["bash","-lc","python src/train_transformer.py"]
+
+  eval:
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - ./:/app
+    command: ["bash","-lc","python src/evaluate_transformer.py"]
+
+  
+  predict:
+    image: sentiment-nlp:latest
+    working_dir: /app
+    environment:
+      CUDA_VISIBLE_DEVICES: ""
+    volumes:
+      - ./:/app
+    entrypoint: ["python","src/predict_transformer.py"]

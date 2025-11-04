@@ -1,0 +1,21 @@
+# Base
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+tqdm>=4.66
+
+# NLP
+nltk>=3.9
+textblob>=0.17.1
+
+# Transformers / Deep Learning
+torch>=2.3
+transformers>=4.46
+datasets>=3.0
+evaluate>=0.4
+huggingface_hub>=0.25
+
+# Utilitaires
+joblib>=1.4
+matplotlib>=3.9
+seaborn>=0.13

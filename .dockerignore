@@ -1,0 +1,11 @@
+env/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+reports/*.png
+models/transformer/pytorch_model.bin
+models/transformer/*.safetensors
+
+*.pyc
+.DS_Store
